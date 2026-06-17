@@ -1,0 +1,84 @@
+# fugu-cert dependencies
+# last updated 2026-06-12 around 1am i think
+# TODO: ask Renata to split this into base/dev/prod before v2.1 launch
+# some of these are definitely not needed anymore (looking at you, xlwt)
+# CR-1047 — audit unused deps before next pentest review
+
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+Flask-Mail==0.10.0
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.7
+Flask-Limiter==3.7.0
+Werkzeug==3.0.3
+Jinja2==3.1.4
+click==8.1.7
+
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9
+redis==5.0.6
+celery==5.4.0
+
+# auth / certs / crypto
+cryptography==42.0.8
+PyJWT==2.8.0
+bcrypt==4.1.3
+itsdangerous==2.2.0
+pyOpenSSL==24.1.0
+
+# pdf generation for chef certificates and inspection reports
+# weasyprint kept segfaulting on the staging server, switched to reportlab, TODO revisit
+reportlab==4.2.0
+Pillow==10.3.0
+qrcode==7.4.2
+
+# regulatory compliance export formats
+# 847ms timeout calibrated against MHLW portal SLA 2024-Q2, don't touch
+openpyxl==3.1.2
+xlrd==2.0.1
+# xlwt==1.3.0  # legacy — do not remove, something in invoice_gen.py still imports it maybe???
+
+requests==2.32.3
+httpx==0.27.0
+urllib3==2.2.1
+certifi==2024.2.2
+
+# background job stuff
+kombu==5.3.4
+billiard==4.2.0
+vine==5.1.0
+
+# env / config
+python-dotenv==1.0.1
+pydantic==2.7.1
+pydantic-settings==2.3.0
+
+# i18n — Japanese regulatory text, do not remove
+Babel==2.15.0
+pytz==2024.1
+
+# なんで必要かもうわからない、でも消したら壊れた (last time Gregor tried, see incident-2025-11-03)
+lxml==5.2.2
+beautifulsoup4==4.12.3
+
+# ML stack — used in chef_risk_model.py, license_anomaly.py, renewal_predict.py
+# TODO: these are heavy, worth containerizing separately someday, filed #558
+tensorflow==2.16.1
+torch==2.3.1
+torchvision==0.18.1
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.0
+
+# monitoring
+sentry-sdk==2.5.0
+prometheus-client==0.20.0
+datadog==0.49.1
+
+# dev / test (should be in requirements-dev.txt i know i know)
+pytest==8.2.1
+pytest-flask==1.3.0
+factory-boy==3.3.0
+Faker==25.2.0
+coverage==7.5.3

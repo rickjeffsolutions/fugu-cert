@@ -1,0 +1,177 @@
+# fugu-cert .gitignore
+# last updated like 3 weeks ago, probably missing stuff. whatever
+
+# ===========================================
+# THE SEVENTEEN .ENV FILES (yes really)
+# ===========================================
+.env
+.env.local
+.env.production
+.env.staging
+.env.dev
+.env.development
+.env.test
+.env.testing
+.env.prod
+.env.real
+.env.actual
+.env.final
+.env.final2
+.env.FINAL
+.env.backup
+.env.old
+.env.bak
+# これで全部だと思う... たぶん
+.env.*
+
+# ===========================================
+# secrets — IF YOU COMMIT THESE I WILL CRY
+# ===========================================
+secrets/
+secrets.json
+secrets.yaml
+secrets.yml
+*.secret
+*.secrets
+ministry_credentials/
+# Kenji said to never commit anything from this folder. he was right
+mhlw_api_tokens/
+# MHLW = Ministry of Health, Labour and Welfare (Japan)
+# we have FOUR different credential sets now because of the prefecture system
+# TODO: ask Beatriz how the brasil integration handles multi-jurisdiction creds
+prefecture_keys/
+jfa_credentials/
+# JFA = Japan Fugu Association... yes this is a real organization
+
+# ===========================================
+# INCIDENT DUMPS — do not ever commit these
+# (learned this the hard way, see incident #441)
+# ===========================================
+incidents/
+incident_dump_*.json
+incident_dump_*.csv
+postmortem_*.md
+# النسخ الاحتياطية من الحوادث أيضاً
+incident_backups/
+dead_chef_*.log
+# yeah the file is called that. Ryo named it. not my problem
+fatality_report_*.pdf
+health_inspection_fail/
+recall_events/
+*.incident
+
+# ===========================================
+# certificates & signing stuff
+# ===========================================
+*.pem
+*.p12
+*.pfx
+*.key
+*.crt
+*.cer
+*.der
+# except the test certs which are already fake
+!test/fixtures/fake_cert*.pem
+chef_licenses/
+issued_certs/raw/
+signing_keys/
+
+# ===========================================
+# databases / local state
+# ===========================================
+*.sqlite
+*.sqlite3
+*.db
+local_db/
+db_snapshots/
+# never again. NEVER again. (see JIRA-8827)
+prod_dump*.sql
+prod_backup*.sql
+staging_dump*.sql
+
+# ===========================================
+# logs — especially the compliance ones
+# ===========================================
+*.log
+logs/
+compliance_logs/
+audit_trail_raw/
+# these files are legally sensitive apparently. Soo-Jin confirmed on Tuesday
+ministry_audit_*.xml
+fugu_toxin_level_records/
+
+# ===========================================
+# build / runtime junk
+# ===========================================
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.cache/
+tmp/
+temp/
+.tmp/
+
+# ===========================================
+# IDE stuff
+# ===========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# Thumbs.db on a linux server. classic Dmitri
+
+# ===========================================
+# coverage / test output
+# ===========================================
+coverage/
+.coverage
+*.cover
+htmlcov/
+.pytest_cache/
+.nyc_output/
+test_results/
+# NOT the mock toxicity test data, that's checked in intentionally
+!test/mock_toxin_data/
+
+# ===========================================
+# deployment / infra secrets
+# ===========================================
+terraform.tfvars
+*.tfstate
+*.tfstate.backup
+.terraform/
+kubeconfig*
+k8s-secrets*.yaml
+helm-values-prod*.yaml
+# CR-2291 — Tomás asked why these were in git. they are not anymore
+
+# ===========================================
+# misc stuff I keep generating somehow
+# ===========================================
+*.zip
+*.tar.gz
+*.tar
+chef_export_*.csv
+batch_cert_*.json
+# 왜 이게 계속 생기는지 모르겠음
+scratch/
+scratchpad*
+notes_to_self*.txt
+TODO_actually_do_these*.md
+
+# ===========================================
+# the thing from march 14. you know what it is
+# ===========================================
+fukuoka_incident/
+test_deceased/
+# пока не трогай это
